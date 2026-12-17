@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аделина Абсалямова, дизайнер и преподаватель: работы с нейросетями</title>
+<meta name="description" content="Стикеры, карточки, форум и сервис, сделанные с нейросетями: задача, мой вклад, роль ИИ и путь до готового макета. Плюс фрагмент урока для новичков.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Аделина Абсалямова: работы с нейросетями">
+<meta property="og:description" content="Найдите ошибку в генерации, посмотрите четыре проекта и фрагмент урока.">
+<meta property="og:image" content="https://delll777.github.io/portfolio/ai-creator/img/og.jpg">
+<meta name="theme-color" content="#F3F4F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%232E46F0' fill-opacity='.18' stroke='%232E46F0' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F3F4F6;
+  --surface: #FFFFFF;
+  --ink: #161A22;
+  --ink-2: #4F5666;
+  --line: #DCDFE6;
+  --gaze: #2E46F0;
+  --gaze-tint: rgba(46, 70, 240, .14);
+  --rest: #B4BAC6;
+  --rest-soft: #E6E8ED;
+  --clay: #BAC99E;   /* фон, на котором модель рисовала пластилин */
+  --chat: #1B2030;   /* тёмный чат, в котором проверяли стикеры */
+  --gutter: clamp(16px, 4vw, 40px);
+  --font: "Geologica", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+  interpolate-size: allow-keywords;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #111318;
+    --surface: #191C23;
+    --ink: #ECEEF3;
+    --ink-2: #A2A9B8;
+    --line: #2B2F39;
+    --gaze: #7383F4;
+    --gaze-tint: rgba(115, 131, 244, .18);
+    --rest: #4B505C;
+    --rest-soft: #262A33;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #111318;
+  --surface: #191C23;
+  --ink: #ECEEF3;
+  --ink-2: #A2A9B8;
+  --line: #2B2F39;
+  --gaze: #7383F4;
+  --gaze-tint: rgba(115, 131, 244, .18);
+  --rest: #4B505C;
+  --rest-soft: #262A33;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  font-weight: 350;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, video { display: block; max-width: 100%; height: auto; }
+p, li, dd, figcaption { text-wrap: pretty; }
+a { color: var(--gaze); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--gaze); outline-offset: 3px; border-radius: 4px; }
+b, strong { font-weight: 600; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+a[target="_blank"]:not(.btn)::after { content: "\2197" / ""; display: inline-block; margin-left: .15em; font-size: .85em; }
+
+.skip {
+  position: absolute; left: var(--gutter); top: -100px;
+  background: var(--ink); color: var(--paper); padding: .5rem 1rem; border-radius: 8px; z-index: 10;
+}
+.skip:focus { top: 12px; }
+
+.wrap { max-width: 1200px; margin: 0 auto; padding-inline: var(--gutter); }
+
+/* шапка */
+.top {
+  display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: baseline; justify-content: space-between;
+  padding-block: 24px;
+  font-size: 1rem;
+}
+.top-name { font-weight: 600; color: var(--ink); text-decoration: none; }
+.top nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.top nav a { color: var(--ink-2); text-decoration: none; }
+.top nav a:hover { color: var(--ink); }
+
+/* первый экран */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2.5rem clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  padding-block: clamp(32px, 5vw, 64px) clamp(64px, 9vw, 112px);
+}
+.status { display: flex; align-items: center; gap: .6rem; color: var(--ink-2); font-size: 1rem; margin-bottom: 1.5rem; }
+.status::before {
+  content: ""; width: 10px; height: 10px; border-radius: 50%; flex: none;
+  background: var(--gaze-tint); border: 2px solid var(--gaze);
+}
+.hero h1 {
+  font-size: clamp(2.3rem, 1.1rem + 3.7vw, 4.1rem);
+  line-height: 1.07;
+  letter-spacing: -.035em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.lead { margin-top: clamp(1.5rem, 3vw, 2.25rem); font-size: clamp(1.15rem, 1rem + .5vw, 1.3125rem); line-height: 1.5; max-width: 33em; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.btn {
+  display: inline-flex; align-items: center; min-height: 48px; padding: .7rem 1.4rem;
+  border-radius: 999px; border: 1.5px solid var(--ink); background: none;
+  color: var(--ink); text-decoration: none; font: 500 1rem/1.3 var(--font); cursor: pointer;
+}
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn-main { background: var(--ink); color: var(--paper); }
+.btn-main:hover { background: var(--gaze); border-color: var(--gaze); color: #fff; }
+.link-btn {
+  min-height: 48px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: 500 1rem/1.3 var(--font); color: var(--gaze); text-decoration: underline; text-underline-offset: .18em;
+}
+
+/* игра «Найдите ошибку» */
+.shot {
+  position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 20px;
+  background: var(--clay); cursor: crosshair; touch-action: manipulation;
+}
+.shot.done { cursor: default; }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.shot .raw { transition: opacity .35s ease; }
+.shot .fin { opacity: 0; transform: scale(.82); transition: opacity .25s ease, transform .5s cubic-bezier(.2, 1.4, .4, 1); padding: 4%; }
+.shot.after .raw { opacity: 0; }
+.shot.after .fin { opacity: 1; transform: none; }
+.ring {
+  position: absolute; width: 26%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; pointer-events: none;
+  border: 4px solid #2E46F0; background: rgba(46, 70, 240, .16); box-shadow: 0 0 0 3px rgba(255, 255, 255, .9);
+  opacity: 0; transform: scale(.4);
+}
+.shot.done .ring { opacity: 1; transform: none; transition: transform .35s cubic-bezier(.2, 1.4, .4, 1), opacity .15s; }
+.shot.after .ring { opacity: 0; transition: opacity .2s; }
+.miss {
+  position: absolute; width: 14px; height: 14px; border-radius: 50%; translate: -50% -50%; pointer-events: none;
+  background: #fff; box-shadow: 0 0 0 2px rgba(22, 26, 34, .5); animation: miss .9s ease-out forwards;
+}
+@keyframes miss { to { opacity: 0; transform: scale(2.2); } }
+.game-head { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; margin-top: 1rem; }
+.game-head h2 { font-size: 1.25rem; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; }
+.game-head span { color: var(--ink-2); font-size: .9375rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.game-msg { margin-top: .4rem; font-size: 1rem; line-height: 1.5; color: var(--ink-2); min-height: 6em; }
+.game-msg b { color: var(--ink); }
+.game-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-top: .75rem; }
+
+/* переключатель */
+.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px; border-radius: 999px; background: var(--rest-soft); }
+.seg button {
+  min-height: 40px; padding: .4rem 1rem; border: 0; border-radius: 999px; background: none; cursor: pointer;
+  font: 500 .9375rem/1.2 var(--font); color: var(--ink-2);
+}
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); }
+[hidden] { display: none !important; }
+
+/* секции */
+.section { padding-block: clamp(64px, 9vw, 120px); border-top: 1px solid var(--line); }
+.section > .wrap > h2, .section-head h2 {
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+  line-height: 1.1; letter-spacing: -.025em; font-weight: 600;
+}
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 2rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.section-head p { color: var(--ink-2); max-width: 32em; }
+
+/* кейсы */
+.case {
+  display: grid; gap: 2rem clamp(2rem, 5vw, 4.5rem);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: start;
+}
+.case + .case { margin-top: clamp(4.5rem, 9vw, 8rem); }
+.panel {
+  position: sticky; top: 24px;
+  background: var(--surface); border-radius: 20px;
+  padding: clamp(16px, 2.4vw, 28px);
+}
+.panel figcaption { margin-top: 1.25rem; font-size: .875rem; line-height: 1.45; color: var(--ink-2); }
+.panel img { border-radius: 8px; }
+
+.case h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; letter-spacing: -.02em; font-weight: 600; text-wrap: balance; }
+.case-lead { margin-top: 1rem; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: .6rem 1.25rem; margin-top: 1.5rem; font-size: 1rem; line-height: 1.45; }
+.facts dt { color: var(--ink-2); }
+.facts dd { font-weight: 450; }
+
+.more { margin-top: 1.75rem; border-top: 1px solid var(--line); }
+.more summary {
+  display: flex; align-items: center; gap: .6rem; min-height: 52px; cursor: pointer; list-style: none;
+  font-weight: 500; color: var(--ink);
+}
+.more summary::-webkit-details-marker { display: none; }
+.more summary::before {
+  content: ""; width: 18px; height: 18px; flex: none;
+  background:
+    linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat;
+  transition: transform .25s ease;
+}
+.more[open] summary::before { transform: rotate(45deg); }
+.more .when-open, .more[open] .when-closed { display: none; }
+.more[open] .when-open { display: inline; }
+.more::details-content { height: 0; overflow: clip; transition: height .3s ease, content-visibility .3s allow-discrete; }
+.more[open]::details-content { height: auto; }
+.story { padding-block: .5rem 1rem; }
+.story h4 { font-size: 1rem; font-weight: 600; margin-top: 1.75rem; }
+.story h4:first-child { margin-top: .5rem; }
+.story p, .story li { margin-top: .5rem; }
+.story ul, .story ol { margin-top: .5rem; }
+.story li { padding-left: 1.1rem; position: relative; }
+.story ul li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--rest); }
+.story ol { counter-reset: step; }
+.story ol li { padding-left: 1.75rem; counter-increment: step; }
+.story ol li::before { content: counter(step); position: absolute; left: 0; color: var(--gaze); font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.5rem; font-size: 1rem; }
+
+/* стикеры */
+.panel-chat { background: var(--chat); }
+.panel-chat figcaption { color: #B9C0D0; }
+.stickers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(4px, 1vw, 12px); }
+.sticker { position: relative; padding: 0; border: 0; background: none; cursor: pointer; aspect-ratio: 1; border-radius: 12px; }
+.sticker img, .sticker video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sticker video { opacity: 0; }
+.sticker.live video { opacity: 1; }
+.sticker.live img { opacity: 0; }
+.sticker:focus-visible { outline-color: #fff; }
+
+.styles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; margin-top: 1rem; }
+.styles img { width: 100%; border-radius: 10px; }
+.styles li { padding: 0; margin: 0; font-size: .9375rem; line-height: 1.4; color: var(--ink-2); }
+.story .styles li::before { display: none; }
+.styles b { display: block; margin-top: .5rem; color: var(--ink); }
+.styles .taken img { outline: 3px solid var(--gaze); outline-offset: -3px; }
+
+.prompt { margin-top: 1rem; border-radius: 12px; background: var(--rest-soft); padding: 1rem 1.15rem; font-size: .9375rem; line-height: 1.5; }
+.prompt p { margin: 0; }
+.prompt b { display: block; }
+.prompt p + b { margin-top: 1rem; }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.pair figure { min-width: 0; }
+.pair img { width: 100%; border-radius: 10px; }
+.pair figcaption { margin-top: .5rem; font-size: .875rem; line-height: 1.4; color: var(--ink-2); }
+.story .pair { margin-top: 1rem; }
+.on-chat { background: var(--chat); }
+.on-clay { background: var(--clay); }
+
+/* просмотр серии */
+.view { aspect-ratio: 1; background: var(--rest-soft); border-radius: 10px; overflow: hidden; }
+.view img { width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
+.view-ctl { margin-top: 1rem; }
+.thumbs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 1rem; }
+.thumbs button { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; }
+.thumbs img { width: 100%; border-radius: 6px; }
+.thumbs button[aria-pressed="true"] { outline: 3px solid var(--gaze); outline-offset: 2px; }
+
+/* форум */
+.forum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 14px); }
+.forum img { width: 100%; }
+.forum .wide { grid-column: 1 / -1; }
+
+/* генератор */
+.gen { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 1rem clamp(1rem, 2vw, 1.5rem); align-items: start; }
+.gen-in { border: 1.5px solid var(--line); border-radius: 10px; padding: 1rem; font-size: .9375rem; line-height: 1.5; color: var(--ink-2); }
+.gen-in p + p { margin-top: .35rem; }
+.gen .cap { margin-bottom: .5rem; font-size: .9375rem; font-weight: 500; }
+.gen-out img { width: 100%; border: 1px solid var(--line); }
+
+/* ещё работы */
+.others { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+.others li { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.25rem clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.others h3 { font-size: 1.375rem; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+.others li > div > p { margin-top: .6rem; color: var(--ink-2); }
+.others small { display: block; margin-top: .75rem; font-size: .8125rem; line-height: 1.4; color: var(--ink-2); }
+.narrow { max-width: 24rem; }
+
+/* урок */
+.lesson { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.lesson h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; letter-spacing: -.02em; font-weight: 600; text-wrap: balance; }
+.lesson h3 + p { margin-top: 1rem; }
+.lesson p + p { margin-top: .75rem; }
+.ask { counter-reset: ask; margin-top: 1.75rem; }
+.ask li { counter-increment: ask; display: grid; grid-template-columns: 2.5rem 1fr; padding-block: 1.1rem; border-top: 1px solid var(--line); }
+.ask li::before { content: counter(ask); font-size: 1.375rem; line-height: 1.25; font-weight: 600; color: var(--gaze); }
+.ask b { display: block; }
+.ask p { margin: .3rem 0 0; color: var(--ink-2); }
+.verdicts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.75rem; }
+.verdicts img { width: 100%; border-radius: 10px; }
+.verdicts figcaption { margin-top: .5rem; font-size: .9375rem; line-height: 1.4; color: var(--ink-2); }
+.verdicts b { display: block; color: var(--ink); }
+.task { background: var(--surface); border-radius: 20px; padding: clamp(20px, 3vw, 32px); }
+.task h4 { font-size: 1.25rem; line-height: 1.25; font-weight: 600; }
+.task h4 + p { margin-top: .6rem; }
+.task h5 { margin: 1.5rem 0 0; font-size: 1rem; font-weight: 600; }
+.task li { position: relative; margin-top: .5rem; padding-left: 1.75rem; }
+.task li::before { content: ""; position: absolute; left: 0; top: .32em; width: 16px; height: 16px; border: 1.5px solid var(--ink-2); border-radius: 4px; }
+
+/* преподавание */
+.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(2rem, 5vw, 4.5rem); }
+.ways h3 { font-size: 1.375rem; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+.ways p { margin-top: .6rem; color: var(--ink-2); max-width: 32em; }
+
+/* опыт */
+.cv { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 3rem clamp(2rem, 5vw, 4.5rem); }
+.timeline li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+.timeline time { color: var(--ink-2); font-variant-numeric: tabular-nums; font-size: 1rem; padding-top: .1em; }
+.timeline b { display: block; }
+.timeline span { color: var(--ink-2); }
+.cv h3 { font-size: 1.125rem; font-weight: 600; margin-bottom: .75rem; }
+.cv aside p + h3 { margin-top: 2rem; }
+.cv aside p { color: var(--ink-2); }
+
+/* контакты */
+.contact h2 { max-width: 14em; text-wrap: balance; }
+.contact p { margin-top: 1.25rem; max-width: 34em; font-size: clamp(1.125rem, 1rem + .4vw, 1.3rem); }
+.contact .actions { margin-top: 2rem; }
+.foot { padding-block: 32px 40px; color: var(--ink-2); font-size: .875rem; }
+
+@media (max-width: 900px) {
+  .hero, .case, .cv, .lesson, .others li { grid-template-columns: minmax(0, 1fr); }
+  .panel { position: static; }
+  .ways { grid-template-columns: minmax(0, 1fr); }
+  .game-msg { min-height: 0; }
+}
+@media (max-width: 520px) {
+  .timeline li { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .facts dd + dt { margin-top: .6rem; }
+  .gen { grid-template-columns: minmax(0, 1fr); }
+  .thumbs { gap: 5px; }
+  #view-seg { display: flex; flex-wrap: nowrap; }
+  #view-seg button { flex: auto; padding-inline: .4rem; font-size: .875rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot .raw, .shot .fin, .shot.done .ring, .shot.after .ring, .more::details-content, .more summary::before { transition: none; }
+  .miss { animation-duration: .01s; }
+}
+</style>
+<!-- Yandex.Metrika counter -->
+<script>
+  if (location.hostname !== '127.0.0.1') { // локальные проверки в статистику не попадают
+  (function(m,e,t,r,i,k,a){
+    m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+  })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=113863834', 'ym');
+  ym(113863834, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  }
+</script>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<noscript><div><img src="https://mc.yandex.ru/watch/113863834" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+<a class="skip" href="#work">Перейти к работам</a>
+
+<header class="wrap top">
+  <a class="top-name" href="#">Аделина Абсалямова</a>
+  <nav aria-label="Разделы">
+    <ul>
+      <li><a href="#work">Работы</a></li>
+      <li><a href="#lesson">Фрагмент урока</a></li>
+      <li><a href="#teach">Как я учила</a></li>
+      <li><a href="#cv">Опыт</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div>
+      <p class="status">Дизайнер и преподаватель, Санкт-Петербург</p>
+      <h1 id="hero-title">Довожу генерации до готового макета и могу этому научить</h1>
+      <p class="lead">В дизайне с 2019 года. В Центре управления регионом и Социально-экономическом институте делаю с нейросетями стикеры, карточки, слайды и печать. Ещё учила взрослых дизайну с нуля, программу курса писала сама. Когда-то и сама училась в Практикуме, на «Коммуникационном дизайне».</p>
+      <div class="actions" data-contacts="hero">
+        <a class="btn btn-main" href="#work">Смотреть работы</a>
+        <a class="btn" href="#lesson">Фрагмент урока</a>
+      </div>
+    </div>
+
+    <div id="game">
+      <div class="shot" id="shot">
+        <img class="raw" id="raw" src="img/raw-04.webp" width="760" height="760" alt="Генерация: пластилиновая жаба-медсестра распласталась на полу, рядом опрокинутая кружка">
+        <img class="fin" id="fin" src="img/st-04.webp" width="512" height="512" alt="">
+        <span class="ring" id="ring"></span>
+      </div>
+      <div class="game-head"><h2>Найдите ошибку</h2><span id="game-n">1 из 4</span></div>
+      <p class="game-msg" id="game-msg" aria-live="polite">Это настоящие генерации из моего проекта. В каждой есть ошибка, с которой стикер публиковать нельзя. Нажмите туда, где её видите.</p>
+      <div class="game-ctl">
+        <button class="btn btn-main" type="button" id="game-next" hidden>Следующая</button>
+        <div class="seg" id="game-seg" role="group" aria-label="Что показать" hidden>
+          <button type="button" data-v="raw" aria-pressed="false">Было</button>
+          <button type="button" data-v="fin" aria-pressed="true">Стало</button>
+        </div>
+        <button class="link-btn" type="button" id="game-show">Показать ошибку</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-title">Работы</h2>
+        <p>Четыре проекта с нейросетями. Везде написано, что делала я, что делал ИИ и как из этого получился готовый макет.</p>
+      </div>
+
+      <article class="case" aria-labelledby="c-stickers">
+        <figure class="panel panel-chat">
+          <div class="stickers" id="stickers">
+            <button class="sticker" type="button" aria-label="Оживить стикер «Лечу!», пластилин"><img src="img/s-03-clay.webp" width="360" height="360" alt=""></button>
+            <button class="sticker" type="button" aria-label="Оживить стикер «Доброе утро», пластилин"><img src="img/s-07-clay.webp" width="360" height="360" alt=""></button>
+            <button class="sticker" type="button" aria-label="Оживить стикер «Ну чё там? Долбит техно?», пластилин"><img src="img/s-17-clay.webp" width="360" height="360" alt=""></button>
+            <button class="sticker" type="button" aria-label="Оживить стикер «Лечу!», грубый принт"><img src="img/s-03-print.webp" width="360" height="360" alt=""></button>
+            <button class="sticker" type="button" aria-label="Оживить стикер «Доброе утро», грубый принт"><img src="img/s-07-print.webp" width="360" height="360" alt=""></button>
+            <button class="sticker" type="button" aria-label="Оживить стикер «Ну чё там? Долбит техно?», грубый принт"><img src="img/s-17-print.webp" width="360" height="360" alt=""></button>
+          </div>
+          <figcaption>Одни и те же сцены в двух стилях: пластилин и грубый принт. Наведите или нажмите, и стикер оживёт.</figcaption>
+        </figure>
+        <div>
+          <h3 id="c-stickers">Стикеры про больницу: два героя, 36 сцен, два стиля</h3>
+          <p class="case-lead">Жаба Петровна, медсестра со стажем, и Подорожник, который сам отправляет всех к врачу. Позы, ракурсы и эмоции в каждой сцене разные, а герои должны оставаться собой.</p>
+          <dl class="facts">
+            <dt>Задача</dt><dd>мемные стикеры о здоровье для Telegram и MAX, чтобы ими захотели пользоваться и вне кампании</dd>
+            <dt>Что на мне</dt><dd>референсы, выбор героев и стиля, тон шуток, проверка и правки каждой картинки</dd>
+            <dt>Роль ИИ</dt><dd>модель в Figma рисовала сцены по промптам; вырезал фон, ретушировал и анимировал код, который писал Claude</dd>
+            <dt>Итог</dt><dd>72 стикера и ещё 16 анимированных, файлы готовы к загрузке в мессенджеры</dd>
+          </dl>
+          <details class="more">
+            <summary><span class="when-closed">Подробнее</span><span class="when-open">Свернуть</span></summary>
+            <div class="story">
+              <h4>Как выбирали стиль</h4>
+              <p>Руководителю понравился персонаж, а стиль нет. Я собрала референсы, и тот же дуэт сделали в четырёх манерах. Сравнивали на тёмном фоне чата и в размере стикера.</p>
+              <ul class="styles">
+                <li class="taken"><img src="img/style-clay.webp" width="640" height="427" loading="lazy" alt="Жаба и подорожник из пластилина"><b>Пластилин, взяли</b>Тёплый, вызывает доверие у любого возраста</li>
+                <li><img src="img/style-vinyl.webp" width="640" height="427" loading="lazy" alt="Те же герои как виниловые игрушки"><b>Винил</b>Чисто, но похоже на рекламного маскота</li>
+                <li><img src="img/style-fuzzy.webp" width="640" height="427" loading="lazy" alt="Те же герои, пушистые, среди цветов и грибов"><b>Пушистый сюр</b>В размере стикера превращается в шум</li>
+                <li class="taken"><img src="img/style-print.webp" width="640" height="427" loading="lazy" alt="Те же герои с толстым контуром, как на трафаретной печати"><b>Грубый принт, взяли</b>Лучше всех читается мелко</li>
+              </ul>
+              <h4>Почему герои не разъезжаются</h4>
+              <p>Промпт каждый раз собирается из двух частей. Сначала паспорт персонажа с одними и теми же приметами, потом новая сцена.</p>
+              <div class="prompt">
+                <b>Паспорт, приметы одни и те же</b>
+                <p lang="en">Petrovna, a frog nurse, always the same design: plump bean-shaped green body with darker round spots and a large pale yellow belly patch; two huge bulging round eyes on top of the head… exactly two arms and two legs.</p>
+                <b>Сцена, каждый раз новая</b>
+                <p lang="en">Pose and camera: low angle. Petrovna leans out from behind a half-open simple white door, one hand gripping the door edge, her body stretched forward, shouting for the next patient…</p>
+              </div>
+              <p>Про «ровно две руки и две ноги» написали не сразу. Сначала в промпте для «Понедельника» было «руки и ноги раскинуты в четыре стороны», и модель честно нарисовала пять лап.</p>
+              <h4>Когда ретушь уже не поможет</h4>
+              <p>Четыре бракованные картинки есть в игре наверху. Вот пятая: в «Не болей!» у Петровны потерялась лапа. Лишнее стереть можно, а вот дорисовать лапу в том же пластилине и свете долго, поэтому сцену сгенерировали заново.</p>
+              <div class="pair">
+                <figure><img class="on-clay" src="img/raw-29.webp" width="760" height="760" loading="lazy" alt="Первая генерация: жаба обнимает подорожник, одной лапы не хватает"><figcaption>Первая генерация</figcaption></figure>
+                <figure><img class="on-chat" src="img/st-29.webp" width="512" height="512" loading="lazy" alt="Готовый стикер «Не болей!»: обе лапы на месте"><figcaption>Вторая, уже стикером</figcaption></figure>
+              </div>
+              <h4>Подписи</h4>
+              <p>Текст модель не рисует. Подписи набраны шрифтом в Figma и лежат в компоненте, поэтому всегда читаются и легко меняются. Это пригодилось: шесть подписей потом переписали, чтобы было ироничнее, а картинки остались те же.</p>
+              <h4>Что проверяли перед сдачей</h4>
+              <ul>
+                <li>Сколько лап и пальцев у каждого героя.</li>
+                <li>Читается ли стикер в телефоне, в тёмном чате.</li>
+                <li>Нет ли брендов, алкоголя «ради веселья» и шуток про врачей: заказчик государственный.</li>
+                <li>Формат: 512 на 512, прозрачный фон, вес в пределах требований Telegram.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="case" aria-labelledby="c-tyres">
+        <figure class="panel">
+          <div class="view"><img id="view" src="img/tyre-4-c.webp" width="800" height="800" alt="Карточка 4, готовый макет"></div>
+          <div class="view-ctl">
+            <div class="seg" id="view-seg" role="group" aria-label="Этап работы">
+              <button type="button" data-s="a" aria-pressed="false">Первая версия</button>
+              <button type="button" data-s="b" aria-pressed="false">Генерация</button>
+              <button type="button" data-s="c" aria-pressed="true">Готово</button>
+            </div>
+          </div>
+          <div class="thumbs" id="thumbs" role="group" aria-label="Карточки серии">
+            <button type="button" data-i="1" aria-pressed="false" aria-label="Карточка 1"><img src="img/tyre-1-c.webp" width="800" height="800" loading="lazy" alt=""></button>
+            <button type="button" data-i="2" aria-pressed="false" aria-label="Карточка 2"><img src="img/tyre-2-c.webp" width="800" height="800" loading="lazy" alt=""></button>
+            <button type="button" data-i="3" aria-pressed="false" aria-label="Карточка 3"><img src="img/tyre-3-c.webp" width="800" height="800" loading="lazy" alt=""></button>
+            <button type="button" data-i="4" aria-pressed="true" aria-label="Карточка 4"><img src="img/tyre-4-c.webp" width="800" height="800" loading="lazy" alt=""></button>
+            <button type="button" data-i="5" aria-pressed="false" aria-label="Карточка 5"><img src="img/tyre-5-c.webp" width="800" height="800" loading="lazy" alt=""></button>
+            <button type="button" data-i="6" aria-pressed="false" aria-label="Карточка 6"><img src="img/tyre-6-c.webp" width="800" height="800" loading="lazy" alt=""></button>
+            <button type="button" data-i="7" aria-pressed="false" aria-label="Карточка 7"><img src="img/tyre-7-c.webp" width="800" height="800" loading="lazy" alt=""></button>
+          </div>
+          <figcaption>Выберите карточку и посмотрите, с чего она началась.</figcaption>
+        </figure>
+        <div>
+          <h3 id="c-tyres">Зимняя резина: серия, которую пришлось переделать</h3>
+          <p class="case-lead">Из редакции пришёл текст на семь карточек. Я принесла референсы: швейцарские плакаты и старую рекламу шин. Первая версия была векторной, и три карточки вышли очень странными. Переделали всю серию на фотографиях.</p>
+          <dl class="facts">
+            <dt>Задача</dt><dd>памятка для соцсетей, 1200 на 1200, морозная атмосфера</dd>
+            <dt>Что на мне</dt><dd>идея и референсы, отбор, решение переделать серию</dd>
+            <dt>Роль ИИ</dt><dd>модель сгенерировала семь фотографий, Claude собирал макеты по сетке в Figma</dd>
+            <dt>Итог</dt><dd>семь карточек в одном стиле, тексты и схемы можно править</dd>
+          </dl>
+          <details class="more">
+            <summary><span class="when-closed">Подробнее</span><span class="when-open">Свернуть</span></summary>
+            <div class="story">
+              <h4>Что не так с первой версией</h4>
+              <p>По отдельности приёмы хорошие, а вместе не складывались. На второй карточке вместо дороги получилась воронка, на третьей шины похожи на пуговицы. Зимы там тоже не было.</p>
+              <h4>Место под текст просим у модели</h4>
+              <p>Если сначала сделать красивую картинку, а потом искать, куда поставить заголовок, он ляжет прямо на шину. Поэтому пустое место описано в промпте:</p>
+              <div class="prompt"><p lang="en">The wheel… is placed in the right third of the frame; the left two thirds are empty seamless pale foggy grey-white background.</p></div>
+              <h4>Что держит серию вместе</h4>
+              <p>Во всех семи промптах повторяется одно и то же: чёрно-белая съёмка, плёночное зерно, никаких букв и логотипов. Холодный оттенок добавили уже в макете, одинаковый на всех карточках.</p>
+              <h4>Что модель не делает</h4>
+              <p>Цифры, заголовки и голубые схемы набраны и начерчены в Figma. Они точные, и редактор может поправить их без новой генерации.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="case" aria-labelledby="c-brics">
+        <figure class="panel">
+          <div class="forum">
+            <img class="wide" src="img/f-wall.webp" width="1100" height="732" loading="lazy" alt="Пресс-волл форума: сиреневый градиент, шары, силуэт Петербурга и логотипы партнёров">
+            <img src="img/f-slide.webp" width="900" height="506" loading="lazy" alt="Слайд-заставка «AI Generation» в том же стиле">
+            <img src="img/f-live.webp" width="900" height="506" loading="lazy" alt="Заставка трансляции «Скоро начнём» в том же стиле">
+            <img src="img/f-sign1.webp" width="700" height="495" loading="lazy" alt="Указатель к Зеркальному залу, мастер-класс">
+            <img src="img/f-sign2.webp" width="700" height="495" loading="lazy" alt="Указатель «Пленарное заседание»">
+          </div>
+          <figcaption>Пресс-волл 3 на 2 метра, слайд в зале, заставка эфира и два указателя формата A4.</figcaption>
+        </figure>
+        <div>
+          <h3 id="c-brics">Форум БРИКС: один образ от указателя до эфира</h3>
+          <p class="case-lead">Международный молодёжный женский форум прошёл в Петербурге 19–21 ноября 2026 года. Градиент, шары и силуэт города должны были узнаваться и на табличке у туалета, и на трёхметровой стене, и в прямом эфире.</p>
+          <dl class="facts">
+            <dt>Задача</dt><dd>перенести стиль постера на всю навигацию, экраны, печать и трансляцию</dd>
+            <dt>Что на мне</dt><dd>выбор стиля и композиций, правки текстов и макетов, приёмка, финальный пресс-волл</dd>
+            <dt>Роль ИИ</dt><dd>Claude собирал макеты в Figma из компонентов, подставлял тексты и готовил файлы в печать</dd>
+            <dt>Итог</dt><dd>58 указателей, 39 слайдов, пресс-волл, оформление эфира, 128 сертификатов и благодарностей</dd>
+          </dl>
+          <details class="more">
+            <summary><span class="when-closed">Подробнее</span><span class="when-open">Свернуть</span></summary>
+            <div class="story">
+              <h4>С чего начали</h4>
+              <p>Исходный фон был картинкой 420 на 596 точек. Для поста хватит, для стены нет. Его пересобрали в векторе, и дальше он спокойно тянулся от таблички А5 до трёх метров.</p>
+              <h4>Стену проверили людьми</h4>
+              <p>Под макетом пресс-волла поставили силуэты трёх участниц и рамку кадра. Сразу стало видно, что организаторы прячутся за головами, а информационные партнёры вообще не попадают в фото. Сделали ещё три композиции. Я выбрала одну, доработала руками, и в печать ушла она.</p>
+              <h4>Меняется текст, а не дизайн</h4>
+              <p>На каждый носитель сделали компонент: указатель, слайд, плашка спикера, благодарность. Дальше в него подставлялись имена и темы. Так 93 благодарности отличаются только фамилией, и ни одна не «поехала».</p>
+              <h4>Помощники с правилами</h4>
+              <p>Для продвижения форума мы настроили пять ИИ-помощников: поиск контактов, продажи, соцсети, реклама, аналитика. Бриф у всех общий, и там же главное правило: ничего не публиковать и не отправлять самим, только готовить файлы.</p>
+              <h4>Видео</h4>
+              <p>Для эфира сделали анимированный переход и плашки с именами. А приветствие ректора смонтировали: вырезали лишнее, почистили звук, выровняли цвет, добавили титр.</p>
+            </div>
+          </details>
+          <p class="links"><a href="https://bricswomen.ru/">Сайт форума</a></p>
+        </div>
+      </article>
+
+      <article class="case" aria-labelledby="c-gen">
+        <figure class="panel">
+          <div class="gen">
+            <div>
+              <p class="cap">Вставили текст</p>
+              <div class="gen-in">
+                <p>Как записаться: пошаговая инструкция</p>
+                <p>Авторизуйтесь на портале Госуслуг</p>
+                <p>Откройте услугу «Запись на приём к врачу»</p>
+                <p>Выберите, кого записываете — себя или ребёнка</p>
+                <p>Укажите регион и медицинскую организацию</p>
+                <p>Выберите специалиста, удобные дату и время</p>
+                <p>Подтвердите запись</p>
+              </div>
+            </div>
+            <div class="gen-out">
+              <p class="cap">Получили карточку</p>
+              <img src="img/bzh-card.webp" width="760" height="760" loading="lazy" alt="Готовая карточка: заголовок на плашках, шесть пронумерованных шагов, иллюстрация человека с телефоном">
+            </div>
+          </div>
+          <figcaption>Настоящий набор из сервиса. Он сам понял, где заголовок, где шаги, что выделить и какая иллюстрация подходит.</figcaption>
+        </figure>
+        <div>
+          <h3 id="c-gen">Генератор карточек для повторяющихся задач</h3>
+          <p class="case-lead">Одному из каналов постоянно нужны похожие карточки: инструкции, телефоны, графики работы. Собирать их каждый раз руками скучно, поэтому я сделала сервис.</p>
+          <dl class="facts">
+            <dt>Задача</dt><dd>из обычного текста собрать набор в стиле канала, который почти не надо править</dd>
+            <dt>Что на мне</dt><dd>идея, требования, правила стиля, проверка результата</dd>
+            <dt>Роль ИИ</dt><dd>Claude писал код; Gemini раскладывает текст по блокам и дорисовывает иллюстрации</dd>
+            <dt>Итог</dt><dd>рабочий сервис за четыре дня, на выходе архив с PNG</dd>
+          </dl>
+          <details class="more">
+            <summary><span class="when-closed">Подробнее</span><span class="when-open">Свернуть</span></summary>
+            <div class="story">
+              <h4>Сначала правила, потом генерация</h4>
+              <p>Перед разработкой разобрали 48 готовых карточек канала: рамку, плашки, отступы, иллюстрации. Из этого получился шаблон. Модель в него не вмешивается, она только раскладывает содержание.</p>
+              <h4>Как идёт цепочка</h4>
+              <ol>
+                <li>Вставляете текст как есть.</li>
+                <li>Gemini находит заголовок, шаги, телефоны, даты. Сервис сверяет, не потерялось ли что-нибудь по дороге.</li>
+                <li>Предлагает иллюстрации из библиотеки. Если нужной нет, рисует новую в том же стиле.</li>
+                <li>Предупреждает, если текст не влез или фото слишком мелкое. Может сократить, но сначала покажет, что изменится.</li>
+                <li>Отдаёт все карточки одним архивом.</li>
+              </ol>
+              <h4>Где остаётся человек</h4>
+              <p>В редакторе можно поправить любой блок и поменять иллюстрацию. Последнее слово всегда за тем, кто публикует.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="more-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="more-title">Ещё работы</h2>
+        <p>Здесь интереснее всего, от чего отказались и почему.</p>
+      </div>
+      <ul class="others">
+        <li>
+          <div class="pair">
+            <figure><img src="img/deck-a.webp" width="900" height="506" loading="lazy" alt="Первая версия слайда: тёмно-синий градиент, светящееся дерево, красные шары"><figcaption>Первая версия</figcaption></figure>
+            <figure><img src="img/deck-b.webp" width="900" height="506" loading="lazy" alt="Вторая версия слайда: светлый фон, строгая сетка, тонкое дерево"><figcaption>Вторая, её и утвердили</figcaption></figure>
+          </div>
+          <div>
+            <h3>Презентация, которая выглядела слишком нейронно</h3>
+            <p>Тёмно-синий градиент, стеклянные карточки, светящиеся шарики: такое узнаёшь сразу. Я вернула её на переделку и дала другой референс. Осталась та же мысль про дерево и корни, но уже на строгой сетке и почти без цвета.</p>
+          </div>
+        </li>
+        <li>
+          <div class="pair narrow">
+            <figure><img src="img/ad-a.webp" width="560" height="792" loading="lazy" alt="Первый макет рекламы: три крупных 3D-объекта и названия курсов между ними"><figcaption>Первый макет</figcaption></figure>
+            <figure><img src="img/ad-b.webp" width="560" height="792" loading="lazy" alt="Финальный макет: три спокойные карточки с программами и QR-кодами"><figcaption>Финальный макет</figcaption></figure>
+          </div>
+          <div>
+            <h3>Реклама курсов, где картинка спорила с текстом</h3>
+            <p>Объёмные объекты вышли эффектные, но смотришь на них, а не на курсы. Попробовали уменьшить, перекрасить, убрать наверх. В итоге отказались совсем: три карточки, три QR-кода, всё понятно за пару секунд.</p>
+          </div>
+        </li>
+        <li>
+          <div class="pair">
+            <figure><img src="img/hockey-a.webp" width="640" height="640" loading="lazy" alt="Генерация: детская хоккейная команда со спины на льду арены"><figcaption>Генерация</figcaption></figure>
+            <figure><img src="img/hockey-b.webp" width="640" height="640" loading="lazy" alt="Готовая карточка «У каждого чемпиона когда-то были первые коньки»"><figcaption>Готовая карточка</figcaption></figure>
+          </div>
+          <div>
+            <h3>80 лет хоккея: настоящие игроки на настоящих фото</h3>
+            <p>Реальных людей в этой серии не генерировали, для них искали архивные снимки. Модель рисовала то, чего в архивах нет: фактуру льда, пустую арену, детскую команду со спины. Потом снимок увели в холодный синий, чтобы он встал в серию.</p>
+            <small>Фото 1966 года на карточке: А. Бочинин, Главархив Москвы, CC&nbsp;BY&nbsp;4.0.</small>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="lesson" aria-labelledby="lesson-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="lesson-title">Фрагмент урока</h2>
+        <p>Показываю, как я объясняю. Сначала живой пример, он в игре наверху, потом правило, потом руками.</p>
+      </div>
+      <div class="lesson">
+        <div>
+          <h3>Ретушировать или генерировать заново</h3>
+          <p>Картинка почти хорошая, но что-то в ней сломано. Рука сама тянется нажать «ещё раз». Подождите: вместе с ошибкой пропадут и поза, и свет, и удачное выражение лица. Сначала три вопроса.</p>
+          <ol class="ask">
+            <li><div><b>Ошибку заметит кто-нибудь, кроме вас?</b><p>Пятую лапу заметят все. Пятнышко на спине не той формы не увидит никто. Если не заметят, оставляйте и идите дальше.</p></div></li>
+            <li><div><b>Что под ней?</b><p>Ровный фон или простую фактуру закрасить легко. Стекло, вода, волосы, другой персонаж после ретуши обычно выглядят грязно.</p></div></li>
+            <li><div><b>Надо убрать или дорисовать?</b><p>Убрать лишнее можно за пару минут. Дорисовать недостающее в том же материале и свете трудно, быстрее сгенерировать заново.</p></div></li>
+          </ol>
+          <div class="verdicts">
+            <figure><img src="img/raw-04.webp" width="760" height="760" loading="lazy" alt="Жаба с пятью лапами"><figcaption><b>Ретушь</b>Лишняя лапа на ровном фоне</figcaption></figure>
+            <figure><img src="img/raw-27.webp" width="760" height="760" loading="lazy" alt="Жаба в стакане, трубочка уходит между лап"><figcaption><b>Заново</b>Трубочка за стеклом и в воде</figcaption></figure>
+            <figure><img src="img/raw-29.webp" width="760" height="760" loading="lazy" alt="Жаба обнимает подорожник, лапы не хватает"><figcaption><b>Заново</b>Лапы не хватает, её надо дорисовать</figcaption></figure>
+          </div>
+        </div>
+        <div class="task">
+          <h4>Упражнение на 20 минут</h4>
+          <p>Возьмите пять своих генераций. К каждой напишите одно предложение: что именно не так. Ответьте на три вопроса и решите: оставить, ретушировать или сгенерировать заново. Одну картинку доведите до конца.</p>
+          <h5>Проверьте себя</h5>
+          <ul>
+            <li>Ошибка названа словами. «Что-то не то» не считается.</li>
+            <li>В масштабе 100% не видно следов ретуши.</li>
+            <li>Новая генерация похожа на остальные: тот же герой, свет и фон.</li>
+            <li>Вы посмотрели картинку в том размере, в котором её увидят люди.</li>
+          </ul>
+          <h5>Где обычно спотыкаются</h5>
+          <p>Переписывают весь промпт сразу. Меняйте по одной фразе, иначе не поймёте, что помогло.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="teach" aria-labelledby="teach-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="teach-title">Как я учила</h2>
+        <p>Вела очный курс: графический дизайн и веб с нуля, два месяца. Выпустила 6–7 групп, ученикам было от тридцати и старше.</p>
+      </div>
+      <div class="ways">
+        <div>
+          <h3>Задания как от живого заказчика</h3>
+          <p>Компанию придумывала целиком: письмо владельца, фотографии, цены, интервью с сотрудниками. Так появились ремонт техники «Пайка», бюро «Парадная» и цветочная лавка «Охапка».</p>
+        </div>
+        <div>
+          <h3>За клиента отвечала я</h3>
+          <p>Часть фактов в бриф специально не попадала. Ученик должен был догадаться спросить, и тогда «клиент» отвечал. На работе ведь так же.</p>
+        </div>
+        <div>
+          <h3>Короткая практика с готовым результатом</h3>
+          <p>Мини-задание помещалось в 40 минут занятия. Например, плакат для библиотечного курса «Смартфон без страха», где читателям за шестьдесят и мелкий шрифт сразу не годится.</p>
+        </div>
+        <div>
+          <h3>Разбор прямо в макете</h3>
+          <p>Оставляла комментарии в Figma на том месте, где проблема: что мешает, почему и с чего начать правку.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cv" aria-labelledby="cv-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="cv-title">Опыт</h2></div>
+      <div class="cv">
+        <ol class="timeline">
+          <li><time>2025 — сейчас</time><div><b>Дизайнер коммуникации</b><span>Центр управления регионом, АНО «Диалог Регионы»: стикеры, карточки, шаблоны, сервисы для команды</span></div></li>
+          <li><time>2024 — сейчас</time><div><b>Веб-дизайнер, методист</b><span>Социально-экономический институт: форум БРИКС, сайты, материалы. Здесь же написала программу курса и вела группы</span></div></li>
+          <li><time>2021 — 2023</time><div><b>Дизайнер, маркетолог, преподаватель</b><span>Центр спортивного программирования: запускали школу с нуля</span></div></li>
+          <li><time>2021 — 2022</time><div><b>Дизайнер, маркетолог, методист</b><span>Школа программирования и управления дронами</span></div></li>
+          <li><time>2019 — 2020</time><div><b>Веб-дизайнер</b><span>Digital-агентство MAX Group</span></div></li>
+        </ol>
+        <aside>
+          <h3>Образование</h3>
+          <p>ИТМО, магистратура «Мультимедиа-технологии, дизайн и юзабилити», выпуск в 2027.</p>
+          <p>ИГУ, бакалавриат «Разработка ПО в дизайне», 2022.</p>
+          <p>Яндекс Практикум, «Коммуникационный дизайн». Курсы Бюро Горбунова.</p>
+          <h3>Чем работаю</h3>
+          <p>Figma и генерация картинок в ней, Claude, Gemini, Photoshop, Illustrator, Tilda, HTML и CSS.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Могу начать с пробного урока</h2>
+      <p>Дайте любую тему из программы «ИИ-креатора». Соберу по ней объяснение, пример из практики, упражнение и критерии проверки, а вы посмотрите, подходит ли вам такой автор.</p>
+      <div class="actions" data-contacts="footer">
+        <a class="btn" href="../">Основное портфолио</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">© 2026 Аделина Абсалямова. Сайт использует Яндекс Метрику, чтобы понимать, какие кейсы интересны людям.</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const goal = (name) => { if (window.ym) ym(113863834, 'reachGoal', 'aic_' + name); };
+
+// Контакты: пустые кнопки не покажутся.
+const CONTACTS = { telegram: 'pupupu_upu', email: '' };
+(function renderContacts() {
+  const items = [];
+  if (CONTACTS.telegram) items.push(['https://t.me/' + CONTACTS.telegram, 'Написать в Telegram']);
+  if (CONTACTS.email) items.push(['mailto:' + CONTACTS.email, 'Написать на почту']);
+  const box = document.querySelector('[data-contacts="footer"]');
+  items.forEach(([href, label], i) => {
+    const a = document.createElement('a');
+    a.className = i === 0 ? 'btn btn-main' : 'btn';
+    a.href = href;
+    a.textContent = label;
+    box.insertBefore(a, box.lastElementChild);
+  });
+})();
+
+// Игра «Найдите ошибку». hits — круги [x, y, радиус] в долях картинки, первый обводится.
+(function findTheFlaw() {
+  const ROUNDS = [
+    { id: '04', hits: [[.285, .275, .14]],
+      alt: 'Генерация: пластилиновая жаба-медсестра распласталась на полу, рядом опрокинутая кружка',
+      fin: 'Готовый стикер «Диагноз: понедельник», у жабы четыре лапы',
+      hint: 'Посчитайте лапы.',
+      text: '<b>Пять лап вместо четырёх.</b> Лишняя лежит на ровном фоне, поэтому хватило ретуши.' },
+    { id: '20', hits: [[.6, .24, .14]],
+      alt: 'Генерация: лист подорожника чихает, с него слетает докторское зеркальце на повязке',
+      fin: 'Готовый стикер «Апчхи!», повязки на голове нет',
+      hint: 'Посмотрите, что слетело, когда он чихнул.',
+      text: '<b>Повязка слетела и при этом осталась на голове.</b> Под ней простая фактура листа, её закрасили.' },
+    { id: '32', hits: [[.81, .31, .15], [.4, .54, .12]],
+      alt: 'Генерация: жаба-медсестра чешет голову у плаката со скелетом, за спиной гаечный ключ',
+      fin: 'Готовый стикер «Да… ремонт влетит в копеечку», ключ уходит за спину',
+      hint: 'Проследите за предметом у неё за спиной.',
+      text: '<b>Ключ за спиной ломается.</b> Снизу он идёт под одним углом, сверху торчит под другим. Верх убрали, и всё сошлось.' },
+    { id: '27', hits: [[.58, .58, .15], [.585, .46, .08], [.55, .7, .08]],
+      alt: 'Генерация: жаба сидит в стакане воды и пьёт через полосатую трубочку',
+      fin: 'Готовый стикер «Пей воду. Пиво — не вода», трубочка заканчивается в лимоне',
+      hint: 'Куда уходит трубочка?',
+      text: '<b>Трубочка идёт сквозь лимон и пропадает между лап.</b> Ретушь оставила за стеклом грязь, так что картинку сгенерировали заново.' }
+  ];
+  const shot = $('shot'), raw = $('raw'), fin = $('fin'), ring = $('ring'), msg = $('game-msg');
+  const next = $('game-next'), show = $('game-show'), seg = $('game-seg'), num = $('game-n');
+  let n = 0, misses = 0, solved = false, timer;
+
+  const view = (v) => {
+    shot.classList.toggle('after', v === 'fin');
+    seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v));
+  };
+
+  function load(i) {
+    clearTimeout(timer);
+    n = i; misses = 0; solved = false;
+    const r = ROUNDS[n];
+    shot.className = 'shot';
+    raw.src = `img/raw-${r.id}.webp`; raw.alt = r.alt;
+    fin.src = `img/st-${r.id}.webp`; fin.alt = '';
+    ring.style.left = r.hits[0][0] * 100 + '%';
+    ring.style.top = r.hits[0][1] * 100 + '%';
+    num.textContent = `${n + 1} из ${ROUNDS.length}`;
+    next.hidden = true; seg.hidden = true; show.hidden = false;
+    const after = ROUNDS[n + 1];
+    if (after) { new Image().src = `img/raw-${after.id}.webp`; new Image().src = `img/st-${after.id}.webp`; }
+  }
+
+  function solve(byHand) {
+    if (solved) return;
+    solved = true;
+    const last = n === ROUNDS.length - 1;
+    const r = ROUNDS[n];
+    msg.innerHTML = r.text + (last ? ' Правило, когда ретушировать, а когда нет, есть во <a href="#lesson">фрагменте урока</a>.' : '');
+    fin.alt = r.fin;
+    shot.classList.add('done');
+    const focusWasOnShow = document.activeElement === show;
+    show.hidden = true; seg.hidden = false; next.hidden = false;
+    next.textContent = last ? 'Сыграть ещё раз' : 'Следующая';
+    if (focusWasOnShow) next.focus();
+    view('raw');
+    timer = setTimeout(() => view('fin'), 1500);
+    if (last) goal('game_done');
+    else if (n === 0) goal(byHand ? 'game_found' : 'game_shown');
+  }
+
+  shot.addEventListener('click', (e) => {
+    if (solved) return;
+    const b = shot.getBoundingClientRect();
+    const x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+    if (ROUNDS[n].hits.some(([hx, hy, r]) => Math.hypot(x - hx, y - hy) <= r)) { solve(true); return; }
+    misses += 1;
+    const dot = document.createElement('span');
+    dot.className = 'miss'; dot.style.left = x * 100 + '%'; dot.style.top = y * 100 + '%';
+    dot.addEventListener('animationend', () => dot.remove());
+    shot.append(dot);
+    msg.textContent = misses < 2 ? 'Здесь всё в порядке, ищите дальше.' : 'Здесь тоже всё хорошо. Подсказка: ' + ROUNDS[n].hint[0].toLowerCase() + ROUNDS[n].hint.slice(1);
+  });
+  show.addEventListener('click', () => solve(false));
+  seg.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b) { clearTimeout(timer); view(b.dataset.v); }
+  });
+  next.addEventListener('click', () => {
+    load((n + 1) % ROUNDS.length);
+    msg.textContent = 'А здесь что не так?';
+    show.focus({ preventScroll: true });
+  });
+  load(0);
+})();
+
+// Стикеры оживают по наведению, нажатию и с клавиатуры.
+// Safari не показывает прозрачность в WEBM, там остаётся статичная картинка.
+(function liveStickers() {
+  const safari = /^((?!chrome|chromium|android).)*safari/i.test(navigator.userAgent);
+  if (safari) {
+    document.querySelector('#stickers').nextElementSibling.textContent = 'Одни и те же сцены в двух стилях: пластилин и грубый принт.';
+    return;
+  }
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.sticker').forEach((btn) => {
+    let video;
+    const play = () => {
+      if (!video) {
+        video = document.createElement('video');
+        video.muted = true; video.playsInline = true; video.loop = true;
+        video.src = btn.querySelector('img').getAttribute('src').replace('.webp', '.webm');
+        video.addEventListener('playing', () => btn.classList.add('live'));
+        btn.append(video);
+      }
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    };
+    const stop = () => { if (video) { video.pause(); btn.classList.remove('live'); } };
+    btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !calm.matches) play(); });
+    btn.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') stop(); });
+    btn.addEventListener('blur', stop);
+    btn.addEventListener('click', () => { if (video && !video.paused && !btn.matches(':hover')) stop(); else if (!video || video.paused) play(); });
+  });
+})();
+
+// Серия карточек: номер и этап работы.
+(function series() {
+  const img = $('view'), seg = $('view-seg'), thumbs = $('thumbs');
+  const names = { a: 'первая версия', b: 'генерация', c: 'готовый макет' };
+  let i = '4', s = 'c';
+  const draw = () => {
+    img.src = `img/tyre-${i}-${s}.webp`;
+    img.alt = `Карточка ${i}, ${names[s]}`;
+    seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.s === s));
+    thumbs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.i === i));
+  };
+  seg.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { s = b.dataset.s; draw(); goal('series_stage'); } });
+  thumbs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { i = b.dataset.i; draw(); } });
+})();
+
+// Внешние ссылки открываются в новой вкладке, портфолио остаётся открытым.
+document.querySelectorAll('a[href^="http"]').forEach((a) => {
+  if (a.hostname === location.hostname) return;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  const note = document.createElement('span');
+  note.className = 'sr-only';
+  note.textContent = ' (откроется в новой вкладке)';
+  a.append(note);
+});
+
+// Цели Метрики: написали, открыли кейс, дошли до фрагмента урока.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a');
+  if (!a) return;
+  if (a.href.startsWith('https://t.me/')) goal('contact_telegram');
+  else if (a.href.startsWith('mailto:')) goal('contact_email');
+});
+document.querySelectorAll('details.more').forEach((d) => {
+  d.addEventListener('toggle', () => {
+    if (d.open) goal('case_open_' + d.closest('article').getAttribute('aria-labelledby').slice(2));
+  });
+});
+new IntersectionObserver((entries, o) => {
+  if (entries.some((x) => x.isIntersecting)) { goal('lesson_view'); o.disconnect(); }
+}, { threshold: .2 }).observe($('lesson'));
+</script>
+</body>
+</html>
